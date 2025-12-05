@@ -1,12 +1,31 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// src/app/app.ts
+
+import { Component } from '@angular/core';
+import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router'; // Додано RouterLinkActive
+import { CommonModule } from '@angular/common'; // Для *ngIf
+import { AuthService } from './auth'; 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  templateUrl: './app.html', 
+  styleUrls: ['./app.css'],
+  standalone: true, // <--- ФІКС: ВСТАНОВЛЮЄМО ЯВНО STANDALONE
+  imports: [
+    CommonModule, 
+    RouterOutlet, 
+    RouterLink, 
+    RouterLinkActive // <--- ФІКС: Для роботи routerLinkActiveOptions
+  ]
 })
-export class App {
-  protected readonly title = signal('my-lab3-app');
+export class AppComponent {
+  constructor(private authService: AuthService, private router: Router) {}
+  // ... (логіка залишається тією ж)
+  get isLoggedIn(): boolean {
+    return this.authService.isAuthenticated();
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/']); 
+  }
 }

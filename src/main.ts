@@ -1,6 +1,22 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+// src/main.ts
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+
+// Ми більше не імпортуємо Forms/HttpClient тут, щоб уникнути помилок. 
+// Їх буде імпортовано в AppComponent.
+
+import { AppComponent } from './app/app'; 
+import { routes } from './app/app-routing.module'; 
+
+// Створюємо масив провайдерів
+const appProviders = [
+  // Включаємо Router, використовуючи ваші маршрути
+  provideRouter(routes), 
+];
+
+// Запускаємо головний компонент з провайдерами
+bootstrapApplication(AppComponent, {
+  providers: appProviders
+})
+.catch(err => console.error(err));
